@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Calculator</title>
+    <style>
+      
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 350px;
+        }
+
+        h2 { color: #764ba2; }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 20px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #764ba2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover { background: #5a377d; }
+
+        #result {
+            margin-top: 20px;
+            line-height: 1.6;
+            font-weight: bold;
+        }
+
+        .highlight { color: #e91e63; font-size: 1.2rem; }
+
+    
+        .birthday-msg {
+            color: #ff4081;
+            font-size: 1.4rem;
+            margin-top: 15px;
+            animation: pop 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎂 Birthday Calculator</h2>
+    <p>Apni Birth Date chunein:</p>
+    <input type="date" id="dob">
+    <br>
+    <button onclick="calculateAge()">Check Karein</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculateAge() {
+    const dobInput = document.getElementById('dob').value;
+    const resultDiv = document.getElementById('result');
+
+    if (!dobInput) {
+        resultDiv.innerHTML = "Kripya date select karein!";
+        return;
+    }
+
+    const dob = new Date(dobInput);
+    const today = new Date();
+
+ 
+    let ageYears = today.getFullYear() - dob.getFullYear();
+    const monthDiff = today.getMonth() - dob.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < dob.getDate())) {
+        ageYears--;
+    }
+
+    const diffTime = Math.abs(today - dob);
+    const totalDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    let nextBirthday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+    if (today > nextBirthday) {
+        nextBirthday.setFullYear(today.getFullYear() + 1);
+    }
+
+    const diff = nextBirthday - today;
+    const daysLeft = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hoursLeft = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutesLeft = Math.floor((diff / (1000 * 60)) % 60);
+    const secondsLeft = Math.floor((diff / 1000) % 60);
+
+  
+    let birthdayMessage = "";
+    if (daysLeft === 0) {
+        birthdayMessage = `<p class="birthday-msg">🎉 Happy Birthday! 🥳</p>`;
+    }
+
+    resultDiv.innerHTML = `
+        <p>Aap <span class="highlight">${ageYears}</span> saal ke hain.</p>
+        <p>Total Din: <span class="highlight">${totalDays}</span></p>
+        <hr>
+        <p>Agla Birthday: <span class="highlight">${daysLeft === 0 ? "Aaj hai!" : daysLeft + " din, " + hoursLeft + " ghante, " + minutesLeft + " minute, " + secondsLeft + " second baad"}</span></p>
+        ${birthdayMessage}
+    `;
+}
+
+setInterval(() => {
+    const dobInput = document.getElementById('dob').value;
+    if (dobInput) calculateAge();
+}, 1000);
+</script>
+
+</body>
+</html>
